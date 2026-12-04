@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 NCAA Women's Volleyball Bracket Odds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --court:#E9EEF1; --panel:#FFFFFF; --ink:#18212B; --muted:#5B6672; --line:#C9D2D9;
+  --net:#1D5BA6; --ball:#F2B705; --ballink:#3A2C00; --won:#1F7A4A;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --court:#10161D; --panel:#18212B; --ink:#E8EDF1; --muted:#9AA6B2; --line:#2E3A46; --net:#6FA5E8; --ball:#F2B705; --ballink:#231A00; --won:#5CC98F; color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--court);color:var(--ink);font-family:var(--body)}
+.page{max-width:1600px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+h1{font-family:var(--cond);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px}
+h2{font-family:var(--cond);font-weight:600;font-size:24px;margin:28px 0 8px}
+.lede{color:var(--muted);max-width:72ch;margin:0 0 18px;line-height:1.5}
+.controls{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;margin-bottom:12px}
+.ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ctl > span{font-size:14px;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.seg button{font:inherit;font-family:var(--cond);font-size:17px;font-weight:500;padding:7px 12px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--net);color:#fff}
+.seg button:disabled{color:var(--muted);cursor:not-allowed}
+.seg button:focus-visible,select:focus-visible{outline:3px solid var(--ball);outline-offset:-3px}
+select{font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.status{color:var(--muted);font-size:15px;margin:0 0 12px;min-height:1.4em}
+.info{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--ball);border-radius:6px;padding:12px 16px;min-height:92px;margin-bottom:14px}
+.info .who{font-family:var(--cond);font-size:26px;font-weight:600}
+.info .sub{color:var(--muted);font-size:14px;margin-left:6px}
+.info .hist{color:var(--muted);font-size:14px;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:8px}
+.strip div span{display:block;color:var(--muted);font-size:13px}
+.strip div b{font-family:var(--cond);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.strip div b.won{color:var(--won)}
+.hint{color:var(--muted);font-size:15px;padding-top:18px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px}
+.bk{display:grid;grid-template-columns:repeat(13,minmax(108px,1fr));grid-template-rows:auto repeat(16,26px) 18px repeat(16,26px);column-gap:8px;min-width:1500px;font-variant-numeric:tabular-nums}
+.colh{font-family:var(--cond);font-size:15px;font-weight:600;color:var(--muted);text-align:center;padding-bottom:8px}
+.slot{align-self:center;border:1px solid var(--line);border-radius:4px;padding:2px 6px;background:var(--panel);cursor:pointer;min-width:0;font-family:var(--cond);font-size:15px}
+.slot .ln{display:flex;justify-content:space-between;gap:4px}
+.slot .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .p{color:var(--muted)}
+.slot .sd{display:inline-block;min-width:1.3em;color:var(--net);font-weight:600}
+.slot .lab{color:var(--muted);font-family:var(--body);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.reg{border-left:3px solid var(--net)}
+.slot.champ{border:2px solid var(--net);padding:8px 10px;font-size:20px;font-weight:600}
+.slot.known{border-color:var(--won)}
+.slot.known .p{color:var(--won);font-weight:600}
+.slot.elim .nm{text-decoration:line-through;color:var(--muted)}
+.slot.on{background:var(--ball);border-color:var(--ball);color:var(--ballink);font-weight:600}
+.slot.on .p,.slot.on .sd,.slot.on .lab,.slot.on.elim .nm{color:var(--ballink)}
+.slot.off{opacity:.35}
+.slot:focus-visible{outline:3px solid var(--net);outline-offset:1px}
+@media (prefers-reduced-motion:no-preference){.slot{transition:opacity .2s ease,background-color .2s ease}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:5px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-family:var(--cond);font-weight:600;font-size:15px;color:var(--muted)}
+th.l,td.l{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:color-mix(in srgb,var(--ball) 18%,transparent)}
+tr.sel td{background:color-mix(in srgb,var(--ball) 35%,transparent)}
+td.out{color:var(--muted)}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;max-width:90ch;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>2026 NCAA women’s volleyball: who gets how far</h1>
+  <p class="lede">Odds from Massey ratings, updated after each day of play. Pick an update to look back, and choose whether the odds use the latest Massey ratings or the pre-tournament ratings. Hover over or tap a team to trace its path.</p>
+
+  <div class="controls">
+    <div class="ctl"><span id="snapLab">Odds as of</span><div class="seg" id="snaps" role="group" aria-labelledby="snapLab"></div></div>
+    <div class="ctl"><span id="ratLab">Ratings</span><div class="seg" id="rats" role="group" aria-labelledby="ratLab">
+      <button type="button" data-mode="updated">Updated</button><button type="button" data-mode="pre">Pre-tournament</button></div></div>
+    <div class="ctl"><span><label for="team">Team</label></span><select id="team"><option value="">All teams</option></select></div>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <div class="info" id="info" aria-live="polite"></div>
+  <div class="scroll"><div class="bk" id="bk"></div></div>
+
+  <h2>Odds of reaching each round</h2>
+  <div class="scroll"><table id="roundTable"></table></div>
+
+  <h2>Title odds over time</h2>
+  <div class="scroll"><table id="histTable"></table></div>
+
+  <p class="foot">Each match: P(win) = Φ((Pwr<sub>A</sub> − Pwr<sub>B</sub> + home edge) / σ), σ = 1.0, using Massey’s Pwr ratings (σ was estimated from D1 season records). Pod hosts get Massey’s home edge in rounds 1–2, and 1 seeds in their regionals; the Final Four is neutral. Matches already played count as certain. Odds are computed exactly through the bracket, not simulated. The Nebraska and Kentucky regions meet in one national semifinal, Louisville and Pittsburgh in the other.</p>
+</div>
+
+<script id="state" type="application/json">{"sigma":1.0,"teams":[{"name":"Nebraska","massey":"Nebraska","region":"Nebraska","slot":0,"seed":1,"podHost":true},{"name":"FDU","massey":"F Dickinson","region":"Nebraska","slot":1,"seed":null,"podHost":false},{"name":"Miami (FL)","massey":"Miami FL","region":"Nebraska","slot":2,"seed":8,"podHost":false},{"name":"South Dakota St.","massey":"S Dakota St","region":"Nebraska","slot":3,"seed":null,"podHost":false},{"name":"Texas","massey":"Texas","region":"Nebraska","slot":4,"seed":5,"podHost":false},{"name":"Pepperdine","massey":"Pepperdine","region":"Nebraska","slot":5,"seed":null,"podHost":false},{"name":"TCU","massey":"TCU","region":"Nebraska","slot":6,"seed":4,"podHost":true},{"name":"Towson","massey":"Towson","region":"Nebraska","slot":7,"seed":null,"podHost":false},{"name":"Oregon","massey":"Oregon","region":"Nebraska","slot":8,"seed":3,"podHost":true},{"name":"Cal Poly","massey":"Cal Poly","region":"Nebraska","slot":9,"seed":null,"podHost":false},{"name":"Missouri","massey":"Missouri","region":"Nebraska","slot":10,"seed":6,"podHost":false},{"name":"Hawaii","massey":"Hawaii","region":"Nebraska","slot":11,"seed":null,"podHost":false},{"name":"Western Kentucky","massey":"WKU","region":"Nebraska","slot":12,"seed":7,"podHost":false},{"name":"Yale","massey":"Yale","region":"Nebraska","slot":13,"seed":null,"podHost":false},{"name":"Penn State","massey":"Penn St","region":"Nebraska","slot":14,"seed":2,"podHost":true},{"name":"Fairfield","massey":"Fairfield","region":"Nebraska","slot":15,"seed":null,"podHost":false},{"name":"Kentucky","massey":"Kentucky","region":"Kentucky","slot":0,"seed":1,"podHost":true},{"name":"Furman","massey":"Furman","region":"Kentucky","slot":1,"seed":null,"podHost":false},{"name":"Washington","massey":"Washington","region":"Kentucky","slot":2,"seed":8,"podHost":false},{"name":"Toledo","massey":"Toledo","region":"Kentucky","slot":3,"seed":null,"podHost":false},{"name":"Baylor","massey":"Baylor","region":"Kentucky","slot":4,"seed":5,"podHost":false},{"name":"Eastern Kentucky","massey":"E Kentucky","region":"Kentucky","slot":5,"seed":null,"podHost":false},{"name":"Purdue","massey":"Purdue","region":"Kentucky","slot":6,"seed":4,"podHost":true},{"name":"American","massey":"American Univ","region":"Kentucky","slot":7,"seed":null,"podHost":false},{"name":"Vanderbilt","massey":"Vanderbilt","region":"Kentucky","slot":8,"seed":3,"podHost":true},{"name":"Belmont","massey":"Belmont","region":"Kentucky","slot":9,"seed":null,"podHost":false},{"name":"Indiana","massey":"Indiana","region":"Kentucky","slot":10,"seed":6,"podHost":false},{"name":"Lipscomb","massey":"Lipscomb","region":"Kentucky","slot":11,"seed":null,"podHost":false},{"name":"Creighton","massey":"Creighton","region":"Kentucky","slot":12,"seed":7,"podHost":false},{"name":"Ball State","massey":"Ball St","region":"Kentucky","slot":13,"seed":null,"podHost":false},{"name":"Wisconsin","massey":"Wisconsin","region":"Kentucky","slot":14,"seed":2,"podHost":true},{"name":"New Hampshire","massey":"New Hampshire","region":"Kentucky","slot":15,"seed":null,"podHost":false},{"name":"Louisville","massey":"Louisville","region":"Louisville","slot":0,"seed":1,"podHost":true},{"name":"SE Missouri St.","massey":"SE Missouri St","region":"Louisville","slot":1,"seed":null,"podHost":false},{"name":"Marquette","massey":"Marquette","region":"Louisville","slot":2,"seed":8,"podHost":false},{"name":"Bowling Green","massey":"Bowling Green","region":"Louisville","slot":3,"seed":null,"podHost":false},{"name":"North Carolina","massey":"North Carolina","region":"Louisville","slot":4,"seed":5,"podHost":false},{"name":"Wright State","massey":"Wright St","region":"Louisville","slot":5,"seed":null,"podHost":false},{"name":"Tennessee","massey":"Tennessee","region":"Louisville","slot":6,"seed":4,"podHost":true},{"name":"Winthrop","massey":"Winthrop","region":"Louisville","slot":7,"seed":null,"podHost":false},{"name":"Arizona State","massey":"Arizona St","region":"Louisville","slot":8,"seed":3,"podHost":true},{"name":"San Diego","massey":"San Diego","region":"Louisville","slot":9,"seed":null,"podHost":false},{"name":"UCLA","massey":"UCLA","region":"Louisville","slot":10,"seed":6,"podHost":false},{"name":"Colorado State","massey":"Colorado St","region":"Louisville","slot":11,"seed":null,"podHost":false},{"name":"Illinois","massey":"Illinois","region":"Louisville","slot":12,"seed":7,"podHost":false},{"name":"Colorado","massey":"Colorado","region":"Louisville","slot":13,"seed":null,"podHost":false},{"name":"SMU","massey":"SMU","region":"Louisville","slot":14,"seed":2,"podHost":true},{"name":"UIW","massey":"Incarnate Word","region":"Louisville","slot":15,"seed":null,"podHost":false},{"name":"Pittsburgh","massey":"Pittsburgh","region":"Pittsburgh","slot":0,"seed":1,"podHost":true},{"name":"Coppin State","massey":"Coppin St","region":"Pittsburgh","slot":1,"seed":null,"podHost":false},{"name":"Michigan State","massey":"Michigan St","region":"Pittsburgh","slot":2,"seed":8,"podHost":false},{"name":"Dayton","massey":"Dayton","region":"Pittsburgh","slot":3,"seed":null,"podHost":false},{"name":"Minnesota","massey":"Minnesota","region":"Pittsburgh","slot":4,"seed":5,"podHost":false},{"name":"Georgia","massey":"Georgia","region":"Pittsburgh","slot":5,"seed":null,"podHost":false},{"name":"Kansas","massey":"Kansas","region":"Pittsburgh","slot":6,"seed":4,"podHost":true},{"name":"Tulsa","massey":"Tulsa","region":"Pittsburgh","slot":7,"seed":null,"podHost":false},{"name":"BYU","massey":"BYU","region":"Pittsburgh","slot":8,"seed":3,"podHost":true},{"name":"Utah Tech","massey":"Utah Tech","region":"Pittsburgh","slot":9,"seed":null,"podHost":false},{"name":"Texas A&M","massey":"Texas A&M","region":"Pittsburgh","slot":10,"seed":6,"podHost":false},{"name":"LMU","massey":"Loy Marymount","region":"Pittsburgh","slot":11,"seed":null,"podHost":false},{"name":"Stanford","massey":"Stanford","region":"Pittsburgh","slot":12,"seed":7,"podHost":false},{"name":"Georgia Southern","massey":"Ga Southern","region":"Pittsburgh","slot":13,"seed":null,"podHost":false},{"name":"Florida","massey":"Florida","region":"Pittsburgh","slot":14,"seed":2,"podHost":true},{"name":"Florida A&M","massey":"Florida A&M","region":"Pittsburgh","slot":15,"seed":null,"podHost":false}],"ratings":{"r0":{"asof":"2026-11-30","t":{"Nebraska":[4.97,0.16,1,"31-0"],"FDU":[0.84,0.18,304,"14-16"],"Miami (FL)":[3.56,0.19,31,"18-11"],"South Dakota St.":[2.72,0.18,79,"17-10"],"Texas":[4.31,0.18,13,"15-9"],"Pepperdine":[3.24,0.18,43,"23-6"],"TCU":[3.77,0.18,18,"21-8"],"Towson":[1.94,0.18,180,"18-11"],"Oregon":[4.0,0.18,11,"23-5"],"Cal Poly":[3.29,0.18,42,"23-7"],"Missouri":[3.5,0.19,32,"18-11"],"Hawaii":[3.29,0.18,36,"29-4"],"Western Kentucky":[3.24,0.18,48,"24-6"],"Yale":[2.67,0.18,85,"19-5"],"Penn State":[4.13,0.18,10,"23-6"],"Fairfield":[1.73,0.18,184,"26-5"],"Kentucky":[4.59,0.18,4,"23-5"],"Furman":[1.84,0.19,210,"17-14"],"Washington":[3.51,0.18,27,"19-9"],"Toledo":[2.59,0.18,70,"22-5"],"Baylor":[3.72,0.18,24,"18-10"],"Eastern Kentucky":[2.76,0.18,55,"28-2"],"Purdue":[4.16,0.18,14,"20-9"],"American":[2.42,0.18,92,"22-5"],"Vanderbilt":[3.84,0.18,15,"22-4"],"Belmont":[1.96,0.18,149,"17-12"],"Indiana":[3.73,0.19,21,"17-11"],"Lipscomb":[2.7,0.19,67,"21-5"],"Creighton":[3.77,0.18,29,"21-9"],"Ball State":[2.77,0.18,76,"19-8"],"Wisconsin":[4.37,0.18,7,"22-8"],"New Hampshire":[1.63,0.19,212,"18-8"],"Louisville":[4.36,0.18,3,"28-4"],"SE Missouri St.":[2.22,0.18,132,"24-8"],"Marquette":[3.54,0.18,33,"20-8"],"Bowling Green":[2.68,0.17,77,"21-8"],"North Carolina":[3.53,0.18,25,"20-8"],"Wright State":[2.74,0.17,75,"22-6"],"Tennessee":[4.06,0.18,12,"22-6"],"Winthrop":[2.18,0.19,146,"18-7"],"Arizona State":[4.2,0.18,9,"25-4"],"San Diego":[3.28,0.17,44,"19-9"],"UCLA":[3.75,0.18,22,"18-11"],"Colorado State":[3.55,0.18,23,"25-3"],"Illinois":[3.56,0.18,26,"19-11"],"Colorado":[3.5,0.18,28,"20-8"],"SMU":[4.2,0.17,8,"25-5"],"UIW":[1.92,0.18,163,"19-9"],"Pittsburgh":[4.61,0.18,2,"29-1"],"Coppin State":[1.56,0.18,225,"24-9"],"Michigan State":[3.5,0.17,30,"20-10"],"Dayton":[2.99,0.18,59,"25-8"],"Minnesota":[4.05,0.19,17,"18-9"],"Georgia":[3.31,0.18,34,"19-11"],"Kansas":[4.09,0.18,16,"21-7"],"Tulsa":[3.12,0.18,50,"23-7"],"BYU":[4.1,0.18,6,"25-2"],"Utah Tech":[2.76,0.18,60,"27-4"],"Texas A&M":[3.98,0.17,20,"16-12"],"LMU":[3.11,0.18,37,"26-3"],"Stanford":[3.92,0.18,19,"20-10"],"Georgia Southern":[2.91,0.18,66,"22-7"],"Florida":[4.18,0.17,5,"23-3"],"Florida A&M":[1.1,0.18,277,"22-10"]}},"r1":{"asof":"2026-12-04","t":{"Nebraska":[4.93,0.16,1,"32-0"],"FDU":[0.89,0.18,303,"14-17"],"Miami (FL)":[3.58,0.18,32,"19-11"],"South Dakota St.":[2.68,0.18,79,"17-11"],"Texas":[4.31,0.18,13,"15-9"],"Pepperdine":[3.22,0.18,42,"23-6"],"TCU":[3.76,0.18,18,"21-8"],"Towson":[1.94,0.18,179,"18-11"],"Oregon":[4.01,0.18,11,"24-5"],"Cal Poly":[3.28,0.18,43,"23-8"],"Missouri":[3.53,0.19,31,"19-11"],"Hawaii":[3.24,0.18,36,"29-5"],"Western Kentucky":[3.24,0.18,48,"24-6"],"Yale":[2.67,0.18,85,"19-5"],"Penn State":[4.13,0.18,10,"23-6"],"Fairfield":[1.74,0.18,182,"26-5"],"Kentucky":[4.57,0.18,4,"24-5"],"Furman":[1.86,0.19,208,"17-15"],"Washington":[3.53,0.18,25,"20-9"],"Toledo":[2.56,0.18,73,"22-6"],"Baylor":[3.71,0.18,23,"18-10"],"Eastern Kentucky":[2.76,0.18,54,"28-2"],"Purdue":[4.16,0.18,14,"20-9"],"American":[2.43,0.18,91,"22-5"],"Vanderbilt":[3.84,0.18,15,"22-4"],"Belmont":[1.96,0.18,149,"17-12"],"Indiana":[3.72,0.19,22,"17-11"],"Lipscomb":[2.7,0.19,67,"21-5"],"Creighton":[3.77,0.18,28,"22-9"],"Ball State":[2.76,0.18,76,"19-9"],"Wisconsin":[4.35,0.18,7,"23-8"],"New Hampshire":[1.66,0.19,211,"18-9"],"Louisville":[4.33,0.18,3,"29-4"],"SE Missouri St.":[2.24,0.18,130,"24-9"],"Marquette":[3.57,0.18,33,"21-8"],"Bowling Green":[2.65,0.17,78,"21-9"],"North Carolina":[3.52,0.18,24,"21-8"],"Wright State":[2.75,0.17,75,"22-7"],"Tennessee":[4.05,0.18,12,"23-6"],"Winthrop":[2.19,0.19,146,"18-8"],"Arizona State":[4.2,0.18,9,"26-4"],"San Diego":[3.27,0.17,44,"19-10"],"UCLA":[3.76,0.18,21,"19-11"],"Colorado State":[3.52,0.18,27,"25-4"],"Illinois":[3.56,0.18,26,"19-11"],"Colorado":[3.49,0.18,30,"20-8"],"SMU":[4.2,0.17,8,"25-5"],"UIW":[1.92,0.18,163,"19-9"],"Pittsburgh":[4.58,0.18,2,"30-1"],"Coppin State":[1.59,0.18,224,"24-10"],"Michigan State":[3.51,0.17,29,"21-10"],"Dayton":[2.98,0.18,59,"25-9"],"Minnesota":[4.04,0.19,17,"18-9"],"Georgia":[3.31,0.18,34,"19-11"],"Kansas":[4.08,0.18,16,"21-7"],"Tulsa":[3.11,0.18,50,"23-7"],"BYU":[4.09,0.18,6,"26-2"],"Utah Tech":[2.76,0.18,62,"27-5"],"Texas A&M":[4.01,0.17,20,"17-12"],"LMU":[3.07,0.18,39,"26-4"],"Stanford":[3.91,0.18,19,"20-10"],"Georgia Southern":[2.9,0.18,66,"22-7"],"Florida":[4.18,0.17,5,"23-3"],"Florida A&M":[1.11,0.18,277,"22-10"]}}},"snapshots":[{"id":"s0","label":"Pre-tournament","ratings":"r0","results":{}},{"id":"s1","label":"After Dec 3","ratings":"r1","results":{"1":["Nebraska","Miami (FL)","Oregon","Missouri","Kentucky","Washington","Creighton","Wisconsin","Louisville","Marquette","North Carolina","Tennessee","Arizona State","UCLA","Pittsburgh","Michigan State","BYU","Texas A&M"]}}]}</script>
+<script>
+(function(){
+  const S = JSON.parse(document.getElementById('state').textContent);
+  const T = S.teams, N = T.length, SIG = S.sigma;
+  const $ = (t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+  const ROUND = {1:'1st round',2:'2nd round',3:'Regional semifinal',4:'Regional final',5:'National semifinal',6:'Final'};
+  const COLH = {1:'Round 1',2:'Round 2',3:'Regional semi',4:'Regional final',5:'Final Four',6:'Final',7:'Champion'};
+  const REACH = [['Round 2',1],['Regional semi',2],['Regional final',3],['Final Four',4],['Final',5],['Champion',6]];
+  const idx = Object.fromEntries(T.map((t,i)=>[t.name,i]));
+  const fmtDate = d => new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+
+  function Phi(x){ const z=Math.abs(x)/Math.SQRT2, t=1/(1+0.3275911*z);
+    const e=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-z*z);
+    return x>=0 ? 0.5*(1+e) : 0.5*(1-e); }
+
+  // ratings set used for a snapshot: its own, or the pre-tournament set
+  const hasResults = snap => Object.values(snap.results).some(v=>v.length);
+  function ratingsFor(snap, mode){ return mode==='pre' ? S.ratings[S.snapshots[0].ratings] : S.ratings[snap.ratings]; }
+  const cache = {};
+  function compute(snap, mode){
+    const key = snap.id+'|'+mode; if (cache[key]) return cache[key];
+    const R = ratingsFor(snap, mode).t;
+    const pw = i=>R[T[i].name][0], hfa = i=>R[T[i].name][1];
+    const P = Array.from({length:N},()=>[1,0,0,0,0,0,0]);
+    for (let r=1;r<=6;r++){
+      const size=2**r, half=size/2;
+      const won = new Set((snap.results[String(r)]||[]).map(n=>idx[n]));
+      for (let b=0;b<N/size;b++){
+        const base=b*size, blk=[...Array(size).keys()].map(k=>base+k);
+        const w = blk.find(i=>won.has(i));
+        if (w!==undefined){ blk.forEach(i=>P[i][r]= i===w ? 1 : 0); continue; }
+        for (const i of blk){
+          if (!P[i][r-1]) { P[i][r]=0; continue; }
+          const mine = Math.floor((i-base)/half); let s=0;
+          for (const j of blk){
+            if (Math.floor((j-base)/half)===mine || !P[j][r-1]) continue;
+            let h=0;
+            if (r<=2){ if (T[i].podHost) h+=hfa(i); if (T[j].podHost) h-=hfa(j); }
+            else if (r<=4){ if (T[i].seed===1) h+=hfa(i); if (T[j].seed===1) h-=hfa(j); }
+            s += P[j][r-1]*Phi((pw(i)-pw(j)+h)/SIG);
+          }
+          P[i][r]=P[i][r-1]*s;
+        }
+      }
+    }
+    // known[i][r]: team i's round-r result is in
+    const known = P.map((row,i)=>row.map((v,r)=> r>0 && (snap.results[String(r)]||[]).some(n=>Math.floor(idx[n]/2**r)===Math.floor(i/2**r))));
+    return cache[key]={P,known,R};
+  }
+  const elimRound = (row,known)=>{ for (let r=1;r<=6;r++) if (known[r] && row[r]===0) return r; return 0; };
+  const pctv = v => v>=0.9995 ? (v===1 ? '100%' : '>99.9%') : v>0 && v<0.0005 ? '<0.1%' : (100*v).toFixed(1)+'%';
+
+  // ---------- state & controls ----------
+  let snap = S.snapshots[S.snapshots.length-1], mode='updated', pinned=null, hover=null;
+  const parseHash=()=>{ const m=location.hash.match(/^#(s\d+)(-pre)?$/); if(!m) return;
+    const s=S.snapshots.find(x=>x.id===m[1]); if(s){ snap=s; mode = m[2] ? 'pre' : 'updated'; } };
+  parseHash();
+  const snapsEl=document.getElementById('snaps'), ratsEl=document.getElementById('rats'), sel=document.getElementById('team');
+  S.snapshots.forEach(s=>{ const b=$('button',null,s.label); b.type='button'; b.dataset.id=s.id; snapsEl.append(b);
+    b.addEventListener('click',()=>{snap=s; renderAll();}); });
+  ratsEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ if(!b.disabled){ mode=b.dataset.mode; renderAll(); } }));
+  T.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(t=>sel.add(new Option(t.name+(t.seed?' ('+t.seed+')':''), t.name)));
+  sel.addEventListener('change',()=>{ pinned=sel.value||null; hover=null; renderFocus(); });
+  addEventListener('hashchange',()=>{ parseHash(); renderAll(); });
+
+  // ---------- bracket ----------
+  const g=document.getElementById('bk'), info=document.getElementById('info');
+  const rowOf=i=> i<16 ? i+2 : i+3, colFor=(s,k)=> s===0 ? k : 14-k;
+  const SIDEREG=[['Nebraska','Kentucky'],['Louisville','Pittsburgh']];
+  const slots=[];
+  for (let s=0;s<2;s++) for (let k=1;k<=6;k++){ const h=$('div','colh',COLH[k]); h.style.gridColumn=colFor(s,k); h.style.gridRow=1; g.append(h); }
+  { const h=$('div','colh',COLH[7]); h.style.gridColumn=7; h.style.gridRow=1; g.append(h); }
+  function addSlot(members,k,col,row,span,label){
+    const el=$('div','slot'+(k===7?' champ':'')+(k===5?' reg':'')); el.style.gridColumn=col; el.style.gridRow=row+' / span '+span;
+    el.tabIndex=0; el.setAttribute('role','button');
+    if (label) el.append($('div','lab',label));
+    const ln=$('div','ln'), nm=$('span','nm'), p=$('span','p'); ln.append(nm,p); el.append(ln);
+    const rec={el,nm,p,members,k,shown:null};
+    el.addEventListener('mouseenter',()=>{hover=rec.shown; renderFocus();});
+    el.addEventListener('mouseleave',()=>{hover=null; renderFocus();});
+    const pick=()=>{ pinned = pinned===rec.shown ? null : rec.shown; hover=null; renderFocus(); };
+    el.addEventListener('click',pick);
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } });
+    slots.push(rec); g.append(el);
+  }
+  for (let s=0;s<2;s++){
+    const off=s*32;
+    for (let k=1;k<=5;k++){ const size=2**(k-1);
+      for (let r=0;r<2;r++) for (let b=0;b<16/size;b++){ const i0=r*16+b*size;
+        addSlot([...Array(size).keys()].map(x=>off+i0+x),k,colFor(s,k),rowOf(i0),size,k===5?SIDEREG[s][r]+' region':null); } }
+    addSlot([...Array(32).keys()].map(x=>off+x),6,colFor(s,6),2,33,s===0?'Nebraska–Kentucky semifinal':'Louisville–Pittsburgh semifinal');
+  }
+  addSlot([...Array(64).keys()],7,7,2,33,'National champion');
+
+  function renderBracket(name){
+    const {P,known,R}=compute(snap,mode), fi = name!=null ? idx[name] : null;
+    for (const rec of slots){
+      const r=rec.k-1;                      // P column = matches won to reach this slot
+      let i, on=false;
+      if (fi!=null && rec.members.includes(fi) && (rec.k===1 || P[fi][r]>0)){ i=fi; on=true; }
+      else if (rec.k===1) i=rec.members[0];
+      else i=rec.members.reduce((a,b)=>P[b][r]>P[a][r]?b:a);
+      const t=T[i]; rec.shown=t.name; rec.nm.replaceChildren();
+      if (rec.k===1){ if (t.seed) rec.nm.append($('span','sd',String(t.seed))); rec.nm.append(t.name); rec.p.textContent='#'+R[t.name][2]; }
+      else { rec.nm.append(t.name); rec.p.textContent = known[i][r] && P[i][r]===1 ? '✓' : pctv(P[i][r]); }
+      const isKnown = rec.k>1 && known[i][r] && P[i][r]===1;
+      const isElim = rec.k===1 && elimRound(P[i],known[i])>0;
+      rec.el.classList.toggle('known',isKnown); rec.el.classList.toggle('elim',isElim);
+      rec.el.classList.toggle('on',on); rec.el.classList.toggle('off', fi!=null && !on);
+      rec.el.setAttribute('aria-label', rec.k===1 ? `${t.name}${isElim?', eliminated':''}` : `${t.name}, ${isKnown?'advanced':pctv(P[i][r])+' to reach '+COLH[rec.k]}`);
+    }
+  }
+
+  function renderInfo(name){
+    if (!name){ info.replaceChildren($('div','hint','Hover over or tap a team, or pick one from the list.')); return; }
+    const i=idx[name], t=T[i], {P,known,R}=compute(snap,mode);
+    const head=$('div'); head.append($('span','who',t.name),
+      $('span','sub',`${t.seed? t.seed+' seed':'Unseeded'}, ${t.region} region · Massey #${R[t.name][2]}, ${R[t.name][3]}`));
+    const strip=$('div','strip'), er=elimRound(P[i],known[i]);
+    REACH.forEach(([l,r])=>{ const c=$('div'), b=$('b',null, known[i][r] ? (P[i][r]===1?'✓ Won':'Lost') : er && r>er ? '—' : pctv(P[i][r]));
+      if (known[i][r] && P[i][r]===1) b.className='won'; c.append($('span',null,l),b); strip.append(c); });
+    const parts=[head,strip];
+    if (hasResults(snap)){
+      const pre=compute(S.snapshots[0],'updated').P[i][6];
+      parts.push($('div','hist', er ? `Eliminated in the ${ROUND[er].toLowerCase()}. Pre-tournament title odds were ${pctv(pre)}.`
+                                     : `Title odds: ${pctv(pre)} pre-tournament → ${pctv(P[i][6])} now.`));
+    }
+    info.replaceChildren(...parts);
+  }
+
+  function renderFocus(){
+    const name = hover || pinned; sel.value = pinned || '';
+    renderBracket(name); renderInfo(name);
+    document.querySelectorAll('tr[data-team]').forEach(tr=>tr.classList.toggle('sel', tr.dataset.team===pinned));
+  }
+
+  function teamRow(tbody, name, cells){
+    const tr=$('tr'); tr.dataset.team=name;
+    cells.forEach(([txt,cls])=>tr.append($('td',cls||null,txt)));
+    tr.addEventListener('click',()=>{ pinned = pinned===name ? null : name; hover=null; renderFocus(); });
+    tbody.append(tr);
+  }
+
+  function renderTables(){
+    const {P,known,R}=compute(snap,mode);
+    const rt=document.getElementById('roundTable'); rt.replaceChildren();
+    const h=$('thead'), hr=$('tr'); ['Team','Seed','Region','Massey'].forEach((x,k)=>hr.append($('th',k===0||k===2?'l':null,x)));
+    REACH.forEach(([l])=>hr.append($('th',null,l))); h.append(hr);
+    const b=$('tbody');
+    [...T.keys()].sort((a,c)=> P[c][6]-P[a][6] || P[c][4]-P[a][4] || R[T[a].name][2]-R[T[c].name][2]).forEach(i=>{
+      const t=T[i], er=elimRound(P[i],known[i]);
+      teamRow(b,t.name,[[t.name,'l'],[t.seed??''],[t.region,'l'],['#'+R[t.name][2]],
+        ...REACH.map(([,r])=> known[i][r] ? [P[i][r]===1?'✓':'out','out'] : er && r>er ? ['—','out'] : [pctv(P[i][r])])]);
+    });
+    rt.append(h,b);
+
+    const ht=document.getElementById('histTable'); ht.replaceChildren();
+    const shown=S.snapshots.slice(0, S.snapshots.indexOf(snap)+1);
+    const runs=shown.map(s=>compute(s,mode));
+    const h2=$('thead'), hr2=$('tr'); hr2.append($('th','l','Team'),$('th',null,'Seed'));
+    shown.forEach(s=>hr2.append($('th',null,s.label))); h2.append(hr2);
+    const b2=$('tbody'), last=runs[runs.length-1].P, first=runs[0].P;
+    [...T.keys()].sort((a,c)=> last[c][6]-last[a][6] || first[c][6]-first[a][6]).forEach(i=>{
+      teamRow(b2,T[i].name,[[T[i].name,'l'],[T[i].seed??''],
+        ...runs.map(x=> elimRound(x.P[i],x.known[i]) ? ['out','out'] : [x.P[i][6]===1 && x.known[i][6] ? 'Champion' : pctv(x.P[i][6])])]);
+    });
+    ht.append(h2,b2);
+  }
+
+  const NOUN={1:'first-round',2:'second-round',3:'regional semifinal',4:'regional final',5:'national semifinal',6:'final'};
+  function decided(snap){
+    const parts=[]; for (let r=1;r<=6;r++){ const n=(snap.results[String(r)]||[]).length, tot=64/2**r;
+      if (n) parts.push(n===tot ? `all ${tot} ${NOUN[r]} match${tot>1?'es':''}` : `${n} of ${tot} ${NOUN[r]} matches`); }
+    return parts.length ? 'results in for '+parts.join(', ') : 'no results yet';
+  }
+  function renderAll(){
+    snapsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.id===snap.id)));
+    const preOnly = !hasResults(snap);
+    ratsEl.querySelectorAll('button').forEach(b=>{
+      b.setAttribute('aria-pressed', String(b.dataset.mode===(preOnly?'updated':mode)));
+      b.disabled = preOnly && b.dataset.mode==='pre'; });
+    const R = ratingsFor(snap, preOnly?'updated':mode);
+    document.getElementById('status').textContent = preOnly
+      ? `Pre-tournament odds, Massey ratings of ${fmtDate(R.asof)}. The ratings toggle applies once results are in.`
+      : `${snap.label}: ${decided(snap)}. Massey ratings of ${fmtDate(R.asof)}${mode==='pre'?' (pre-tournament)':''}.`;
+    const want = '#'+snap.id+(mode==='pre' && !preOnly ? '-pre' : '');
+    if (location.hash!==want) history.replaceState(null,'',want);
+    renderTables(); renderFocus();
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>
